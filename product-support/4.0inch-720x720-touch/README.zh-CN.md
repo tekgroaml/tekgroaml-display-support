@@ -42,28 +42,44 @@
 
 **可能看到的现象：**电源和HDMI已经连接，但没有画面；或有画面但持续闪烁。
 
-1. 检查屏幕额定供电及HDMI线，先只连接一块屏幕。
-2. 查看识别结果，再临时应用对应兼容配置：
+先检查供电和HDMI。若这款4.0英寸720×720屏幕在树莓派上仍黑屏或闪烁，再按下面步骤操作。
 
-   ```bash
-   screen-config list
-   screen-config apply --port 1 --profile 4.0inch-720x720-60hz-wks-lontium-semi
-   screen-test pattern --screen 1
-   ```
+**查看连接和当前输出。** 只显示信息，不修复、不修改设置。
 
-   先保存桌面文件，配置可能重启桌面，命令没有自动倒计时恢复。如果提示产品不匹配，请停止并联系支持，不强制套用。
-3. 检查画面是否稳定、四边是否完整，通过后再保存：
+```bash
+screen-config list
+```
 
-   ```bash
-   screen-config apply --port 1 --profile 4.0inch-720x720-60hz-wks-lontium-semi --save
-   ```
+**临时修复接口1上这款屏幕已知的黑屏／闪烁时序问题。** 保持720×720，应用匹配的约60Hz时序；不校准触摸，也不刷屏幕固件。先保存桌面文件，操作可能重启桌面，没有倒计时自动恢复。若提示屏幕不匹配，请停止并联系支持。
 
-该时序方案已在样机通过。需撤回且屏幕信息能正常读取时，执行`screen-config auto --port 1 --save`；撤回后原症状可能返回。
+```bash
+screen-config apply --port 1 --profile 4.0inch-720x720-60hz-wks-lontium-semi
+```
+
+**检查修复结果。** 显示网格，不改变显示时序；请确认四边完整、画面稳定。
+
+```bash
+screen-test pattern --screen 1
+```
+
+**确认实体显示正常后，保存修复，让重启后继续生效。** 前面未加`--save`的修复只是临时生效。
+
+```bash
+screen-config apply --port 1 --profile 4.0inch-720x720-60hz-wks-lontium-semi --save
+```
+
+**需要撤回时，清除本工具的修复和保存项。** 仅在屏幕信息仍能读取时使用，撤回后原来的黑屏或闪烁可能返回；这是恢复原设置，不是另一条修复命令。
+
+```bash
+screen-config auto --port 1 --save
+```
+
+接口2把上述`--port 1`改为`--port 2`、`--screen 1`改为`--screen 2`。两块屏分别应用、分别检查。
 
 ## 点击无反应、控制了另一块屏，或点不到按钮
 
 1. 用USB**数据线**连接触摸口，HDMI本身没有触摸数据。
-2. 打开靶点测试：
+2. **检查触摸位置及是否串屏。** 这条命令只显示靶点，不修复或校准触摸：
 
    ```bash
    screen-test touch --screen 1 --shape rect
@@ -76,7 +92,7 @@
 
 ## 换线后测试图案不见了
 
-重启测试窗口：
+重新打开消失的测试图案。下面先停止旧测试，再显示网格，不修改分辨率：
 
 ```bash
 screen-test stop

@@ -42,28 +42,44 @@ Commands below run on the Raspberry Pi after installing the [display tools](http
 
 **What you may see:** the display is powered and HDMI is connected, but there is no picture, or the picture appears and flickers.
 
-1. Check the screen's rated power supply and HDMI cable; test one screen first.
-2. Inspect the detected screen, then try the matching compatibility profile:
+First check power and HDMI. If this 4.0-inch 720×720 screen is still black or flickering on the Pi, follow these steps.
 
-   ```bash
-   screen-config list
-   screen-config apply --port 1 --profile 4.0inch-720x720-60hz-wks-lontium-semi
-   screen-test pattern --screen 1
-   ```
+**Check the connection and selected output.** This only displays information; it does not repair or change settings.
 
-   Save open desktop files first: applying the profile may restart the desktop. This command has no automatic timeout rollback. If the tool says the screen does not match, stop and contact support rather than force it.
-3. Check that the picture is stable and all four edges are visible. If it passes, save:
+```bash
+screen-config list
+```
 
-   ```bash
-   screen-config apply --port 1 --profile 4.0inch-720x720-60hz-wks-lontium-semi --save
-   ```
+**Temporarily repair the known black-screen/flicker timing issue on connector 1.** This keeps 720×720 and applies the matching approximately 60Hz timing. It does not calibrate touch or flash the screen firmware. Save desktop work first: it may restart the desktop. No automatic countdown recovery is provided. If the screen does not match, stop and contact support.
 
-This timing correction worked on the tested sample. If you need to undo it and the screen information can be read, run `screen-config auto --port 1 --save`; the original symptom may return.
+```bash
+screen-config apply --port 1 --profile 4.0inch-720x720-60hz-wks-lontium-semi
+```
+
+**Check the result.** This displays a grid; it does not change the display timing. Confirm that all four edges are visible and the picture is stable.
+
+```bash
+screen-test pattern --screen 1
+```
+
+**Keep the repair after reboot, only once the physical picture passes.** Without `--save`, the earlier repair is temporary.
+
+```bash
+screen-config apply --port 1 --profile 4.0inch-720x720-60hz-wks-lontium-semi --save
+```
+
+**Undo this tool's repair and saved setting**, if needed and screen information can still be read. The original black screen or flicker may return. This is a rollback, not another repair.
+
+```bash
+screen-config auto --port 1 --save
+```
+
+For connector 2, change every `--port 1` to `--port 2` and `--screen 1` to `--screen 2`. Apply and check each connected screen separately.
 
 ## Touch does nothing, operates the other screen, or misses buttons
 
 1. Connect a USB **data** cable to the touch socket; HDMI alone does not carry touch.
-2. Open the target test:
+2. **Test touch position and routing.** This displays targets; it does not repair or calibrate touch:
 
    ```bash
    screen-test touch --screen 1 --shape rect
@@ -76,7 +92,7 @@ If the trail is on the correct screen but remains offset, contact support with a
 
 ## The test image disappears after changing cables
 
-Restart the test window:
+Restart the test window to recover a missing test image. These commands stop the old test and open the grid; they do not change resolution:
 
 ```bash
 screen-test stop

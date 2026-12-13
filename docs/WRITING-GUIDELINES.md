@@ -97,6 +97,8 @@ Label scripts “Optional: Raspberry Pi instructions,” optionally inside `<det
 
 Keep detailed product information, EDID, clocks, sync values, USB identifiers, formulas, images and validation limits at the end. A screenshot verifies host output, not the visible glass or physical touch accuracy. A successful command or launch is not proof of a hardware repair.
 
+Before every command block, state which symptom it addresses and whether it diagnoses, temporarily repairs, verifies, saves or rolls back. Do not present a sequence of unlabeled commands as if each one repairs the screen. Keep this purpose in plain buyer-friendly language.
+
 ## 9. Evidence and acceptance
 
 Separate “physically confirmed,” “launch/screenshot checked,” “unverified” and “unresolved.” Record the date/sample scope; failed experiments must not become recommended fixes.
